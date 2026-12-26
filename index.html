@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Calculator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+  background: #202124;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+}
+.calculator {
+  max-width: 320px;
+  margin: 50px auto;
+}
+input {
+  width: 95%;
+  height: 65px;
+  font-size: 28px;
+  text-align: right;
+  margin-bottom: 10px;
+}
+button {
+  width: 65px;
+  height: 60px;
+  margin: 4px;
+  font-size: 22px;
+  border: none;
+  border-radius: 10px;
+}
+</style>
+</head>
+<body>
+<div class="calculator">
+<h2>MY CALCULATOR</h2>
+<input id="display" readonly>
+<br>
+<div id="buttons"></div>
+</div>
+<script>
+let display = document.getElementById("display");
+let keys = ["7","8","9","/","4","5","6","*",
+"1","2","3","-","C","0","=","+"];
+
+keys.forEach(key => {
+  let btn = document.createElement("button");
+  btn.textContent = key;
+  btn.onclick = () => {
+    if(key === "C") display.value = "";
+    else if(key === "=") {
+      try {
+        display.value = Function('"use strict"; return (' + display.value + ')')();
+      } catch {
+        display.value = "Error";
+      }
+    } else display.value += key;
+  };
+  document.getElementById("buttons").appendChild(btn);
+});
+</script>
+</body>
+</html>
